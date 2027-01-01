@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.3.0 - 2027-01-01
 
 ### Added
 
@@ -19,6 +19,9 @@
 
 ### Changed
 
+- A run fails with an error when admission changes the probe's node, DNS settings, host
+  aliases, command, arguments, or environment. Before, this only applied to its labels,
+  service account, host network, image, and number of containers.
 - `make test` uses the race detector when CGO is enabled and works without it when
   CGO is disabled.
 - Consolidated verification and tag-triggered release jobs into one workflow;
@@ -30,6 +33,8 @@
 
 - A spec with a list or mapping as a key next to a merge key (`<<`) crashed the program.
   It now fails with the file and line, like every other invalid spec.
+- An interrupted check is always an error. A name that had already resolved could count
+  as reachable before.
 
 Existing spec syntax, normal run console output, JSON/JUnit schemas, and exit codes
 are unchanged. No runtime dependencies were added.

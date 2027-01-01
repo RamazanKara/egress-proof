@@ -5,19 +5,18 @@ using client-go; no operator, CRDs, or NetworkPolicy YAML inspection. It records
 observed DNS, TCP, and TLS results.
 
 Validate specs offline with `--validate`, inspect verdicts with `--explain`, and
-share the generated Markdown summary. These additions are unreleased; build this
-checkout to use them.
+share the generated Markdown summary.
 
 ## Install
 
 Download the archive for your OS and architecture from
 [Releases](https://github.com/RamazanKara/egress-proof/releases), verify it against
 `checksums.txt` (SHA-256), and put `egress-proof` / `egress-proof.exe` on your PATH.
-The v0.2.0 release has Linux, macOS, and Windows archives for amd64 and arm64;
+The v0.3.0 release has Linux, macOS, and Windows archives for amd64 and arm64;
 Windows uses ZIP, the others tar.gz. Or install the released source:
 
 ```sh
-go install github.com/RamazanKara/egress-proof/cmd/egress-proof@v0.2.0
+go install github.com/RamazanKara/egress-proof/cmd/egress-proof@v0.3.0
 egress-proof --help
 ```
 
@@ -215,7 +214,7 @@ For your workloads, change the namespace, spec, schedule, and deadline; pin both
 image references to the same released version or digest. The demo client sleeps
 for one hour; use long-lived workloads for ongoing schedules. The PVC needs a default
 StorageClass (or an explicit class suitable for your cluster). Each run writes
-`/evidence/<job-pod-name>/{evidence.json,junit.xml,summary.md}` when using this build.
+`/evidence/<job-pod-name>/{evidence.json,junit.xml,summary.md}`.
 Mount the `egress-proof-evidence`
 claim in your exporter/reader as UID 65532 to collect these files; the CLI image
 has no shell or `tar`. Job expiry preserves the PVC, so archive/prune old evidence
