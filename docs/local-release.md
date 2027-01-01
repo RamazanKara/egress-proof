@@ -1,6 +1,6 @@
 # Local release preparation
 
-Run from the repository root with Go 1.26.9 or newer and the tools listed in
+Run from the repository root with Go 1.26.12 or newer and the tools listed in
 [Build](../README.md#build). No GitHub Actions, Docker, tag, commit, or publishing
 step is needed.
 

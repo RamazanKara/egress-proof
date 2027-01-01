@@ -54,7 +54,7 @@ Delete the demo with `kubectl delete -f demo/workloads.yaml` when finished.
 
 ## Build
 
-Building this checkout requires Go 1.26.9 or newer. The local gate also requires
+Building this checkout requires Go 1.26.12 or newer. The local gate also requires
 GNU Make, golangci-lint 2.12.2, and govulncheck 1.8.0 on PATH. Install the Go tools:
 
 ```sh

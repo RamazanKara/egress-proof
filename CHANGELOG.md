@@ -23,6 +23,8 @@
   CGO is disabled.
 - Consolidated verification and tag-triggered release jobs into one workflow;
   publishing now depends on successful verification.
+- Go 1.26.12 and `golang.org/x/net` 0.64.0, which fix the five known vulnerabilities
+  `make vuln` reported.
 
 ### Fixed
 
