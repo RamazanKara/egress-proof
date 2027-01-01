@@ -36,6 +36,9 @@ func Parse(data []byte) (Spec, string, error) {
 		}
 		return s, hash, fmt.Errorf("parse spec: %w", err)
 	}
+	if err := checkKeys(&document); err != nil {
+		return s, hash, err
+	}
 	decoder = yaml.NewDecoder(bytes.NewReader(data))
 	decoder.KnownFields(true)
 	if err := decoder.Decode(&s); err != nil {
@@ -97,6 +100,26 @@ func Parse(data []byte) (Spec, string, error) {
 		}
 	}
 	return s, hash, nil
+}
+
+// checkKeys rejects lists and mappings used as mapping keys. No field needs one, and
+// yaml.v3 panics on them in a mapping that also has a merge key.
+func checkKeys(node *yaml.Node) error {
+	for i, child := range node.Content {
+		if node.Kind == yaml.MappingNode && i%2 == 0 {
+			key := child
+			for key.Kind == yaml.AliasNode {
+				key = key.Alias
+			}
+			if key.Kind != yaml.ScalarNode {
+				return fmt.Errorf("line %d: a list or mapping cannot be a key", child.Line)
+			}
+		}
+		if err := checkKeys(child); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func fieldNode(root *yaml.Node, name string) *yaml.Node {

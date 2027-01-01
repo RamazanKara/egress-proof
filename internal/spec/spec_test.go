@@ -54,6 +54,10 @@ func TestErrorLocations(t *testing.T) {
 		{"after-null", "namespace: team\nreachable:\n  - null\n  - http://example.com\n", "line 4: reachable[2]:"},
 		{"after-null-alias", "namespace: team\nreachable:\n  - &empty null\n  - *empty\n  - http://example.com\n", "line 5: reachable[3]:"},
 		{"alias-key", "namespace: &field reachable\n? *field\n: [example.com, http://example.com]\n", "line 3: reachable[2]:"},
+		{"list-key", "namespace: team\n<<: {reachable: [example.com]}\n? [a]\n: b\n", "line 3: a list or mapping cannot be a key"},
+		{"mapping-key", "<<: {namespace: team}\n? {a: b}\n: c\n", "line 2: a list or mapping cannot be a key"},
+		{"list-alias-key", "namespace: team\n<<: {reachable: &list [example.com]}\n? *list\n: b\n", "line 3: a list or mapping cannot be a key"},
+		{"nested-list-key", "namespace: team\nreachable:\n  - <<: {}\n    ? [a]\n    : b\n", "line 4: a list or mapping cannot be a key"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			_, _, err := Parse([]byte(tt.data))
@@ -91,6 +95,7 @@ func FuzzParse(f *testing.F) {
 		"namespace: team\nreachable: [&empty null, example.com, *empty]\n",
 		"&root {<<: *root, namespace: team, reachable: [example.com]}",
 		"namespace: team\nreachable: [example.com]\n---\n",
+		"<<: {}\n? []\n: x\n",
 	} {
 		f.Add([]byte(seed))
 	}

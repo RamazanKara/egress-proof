@@ -24,5 +24,10 @@
 - Consolidated verification and tag-triggered release jobs into one workflow;
   publishing now depends on successful verification.
 
+### Fixed
+
+- A spec with a list or mapping as a key next to a merge key (`<<`) crashed the program.
+  It now fails with the file and line, like every other invalid spec.
+
 Existing spec syntax, normal run console output, JSON/JUnit schemas, and exit codes
 are unchanged. No runtime dependencies were added.
