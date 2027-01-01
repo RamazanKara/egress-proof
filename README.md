@@ -255,3 +255,7 @@ command, environment, or containers cause an error. An unset
 readiness gate keeps probes out of ordinary Service endpoints; Services publishing
 not-ready addresses need separate care. A controller owner reference prevents
 ReplicaSets from adopting probes with matching labels.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

@@ -4,6 +4,7 @@
 
 ### Added
 
+- Apache-2.0 license, included in the release archives and named in the image labels.
 - Offline `--validate` mode: check a spec without kubeconfig access, pods, or reports.
   Validation errors identify the file and YAML line, including destination indexes
   and fields inherited through YAML aliases or merges.

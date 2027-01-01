@@ -27,6 +27,7 @@ archives:
         formats: [zip]
     name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
     files:
+      - LICENSE
       - README.md
       - examples/egress.yaml
 
@@ -44,6 +45,7 @@ dockers_v2:
     sbom: false
     labels:
       org.opencontainers.image.source: https://github.com/RamazanKara/egress-proof
+      org.opencontainers.image.licenses: Apache-2.0
       org.opencontainers.image.version: "{{ .Version }}"
       org.opencontainers.image.revision: "{{ .FullCommit }}"
 
